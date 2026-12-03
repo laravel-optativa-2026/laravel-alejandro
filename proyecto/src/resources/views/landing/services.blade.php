@@ -1,4 +1,5 @@
 @extends('landing.layouts.landing')
+
 @section('title', 'Servicios')
 
 @section('header')
@@ -7,14 +8,14 @@
 
 @section('content')
     <x-card title="Servicio 1">
-        <p>Descripción breve del servicio 1.</p>
+        Descripción breve del servicio 1.
     </x-card>
 
     <x-card title="Servicio 2">
-        <p>Descripción breve del servicio 2.</p>
+        Descripción breve del servicio 2.
     </x-card>
 
     <x-card title="Servicio 3">
-        <p>Descripción breve del servicio 3.</p>
+        Descripción breve del servicio 3.
     </x-card>
 @endsection

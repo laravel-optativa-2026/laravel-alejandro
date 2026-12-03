@@ -285,6 +285,172 @@ Creamos dentro `nav.blade.php`
     </ul>
 </nav>
 ```
+### 2.6 Convenciones y rutas
+
+Archivo: `resources/views/components/alert.blade.php`
+
+alert.blade.php
+---
+```php
+@props([
+  'type' => 'info',     // info | success | warning | error
+  'title' => null,
+])
+
+@php
+  $base = 'rounded-md p-4 border';
+  $map = [
+    'info'    => 'bg-blue-50 text-blue-800 border-blue-200',
+    'success' => 'bg-green-50 text-green-800 border-green-200',
+    'warning' => 'bg-yellow-50 text-yellow-800 border-yellow-200',
+    'error'   => 'bg-red-50 text-red-800 border-red-200',
+  ];
+@endphp
+
+<div {{ $attributes->merge(['class' => "$base ".($map[$type] ?? $map['info'])]) }}>
+  @isset($title)
+    <div class="font-semibold mb-1">{{ $title }}</div>
+  @endisset
+
+  <div>{{ $slot }}</div>
+
+  @isset($actions)
+    <div class="mt-3">{{ $actions }}</div>
+  @endisset
+</div>
+```
+### 2.7 Continuamos con nuestra práctica
+
+`resources/views/landing/services.blade.php`
+
+services.blade.php
+---
+```php
+@extends('landing.layouts.landing')
+
+@section('title', 'Servicios')
+
+@section('header')
+    <h1>Servicios</h1>
+@endsection
+
+@section('content')
+    <x-card title="Servicio 1">
+        Descripción breve del servicio 1.
+    </x-card>
+
+    <x-card title="Servicio 2">
+        Descripción breve del servicio 2.
+    </x-card>
+
+    <x-card title="Servicio 3">
+        Descripción breve del servicio 3.
+    </x-card>
+@endsection
+```
+### 2.8 Introducimos una imagen en servicios
+
+`resources/views/components/card.blade.php`
+
+card.blade.php
+---
+```php
+@props(['title'])
+
+<div class="card">
+    @isset($title)
+        <h2>{{ $title }}</h2>
+    @endisset
+
+    <img src="{{ asset('assets/images/servicios.png') }}" alt="Servicio" width="128px">
+
+    <div>
+        <p>{{ $slot }}</p>
+    </div>
+</div>
+```
+
+`public/assets/images/servicios.png`
+
+servicios.png
+---
+
+![alt text](../proyecto/src/public/assets/images/servicios.png)
+
+### 2.9 Introducimos estilo css
+
+`public/assets/css/style.css`
+
+style.css
+---
+```css
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+h1 {
+    color: darkblue;
+}
+h2 {
+    color: #333;
+}
+p {
+    color: #666;
+}
+.card {
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin: 10px;
+    display: inline-block;
+    width: 200px;
+}
+
+nav ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    font-weight: bold;
+}
+```
+
+
+`resources/views/landing/layouts/landing.blade.php`
+
+landing.blade.php
+---
+```php
+<!DOCTYPE html>
+<html lang="es">
+// Colocamos el css desde assets
+<link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+<head>
+    <meta charset="UTF-8">
+    <title>
+        @yield('title')
+    </title>
+</head>
+<body>
+    <header>
+        @include('_partials.nav')
+        @yield('header')
+    </header>
+
+    <main>
+        @yield('content')
+    </main>
+
+    <footer>
+        <p>Pie de página &copy; 2025</p>
+    </footer>
+</body>
+</html>
+```
+
+
 
 ## 3. 📋 Resumen de comandos utilizados
 
