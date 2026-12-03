@@ -1,10 +1,10 @@
-# Tema XX: [Título del tema]
+# Tema 02: [Blade]
 
 | | |
 |---|---|
 | **Fecha de inicio** | 23/11/2026 |
-| **Fecha de fin** | dd/mm/aaaa |
-| **Tiempo dedicado** | 1 horas |
+| **Fecha de fin** | 03/12/2026 |
+| **Tiempo dedicado** | 5 horas |
 | **Rama de Git** | `tema02` |
 
 ---
