@@ -14,6 +14,8 @@
 <!-- Explica con TUS palabras qué había que conseguir en este tema (2-4 líneas).
      No copies el enunciado. -->
 
+Aprender a utilizar las bases de datos de la mano de laravel.
+
 ---
 
 ## 2. Migraciones🛠️ Desarrollo paso a paso
