@@ -25,7 +25,17 @@ Aprender a utilizar las bases de datos de la mano de laravel.
      - El comando o el código, en un bloque de código (nunca como captura).
      - Una captura solo si aporta algo visual (navegador, resultado, estructura...). -->
 
-### 2.1 Crear tabla notas en laravel
+### 2.1 Configuración BD Laravel
+```env
+ DB_CONNECTION=mysql
+ DB_HOST=mysql
+ DB_PORT=3306
+ DB_DATABASE=laravel
+ DB_USERNAME=alumno
+ DB_PASSWORD=alumno
+```
+
+### 2.2 Crear tabla notas en laravel
 
 Dentro del root del contenedor pegamos esto para crear la tabla
 
@@ -98,7 +108,7 @@ php artisan migrate:rollback
 ```
 ![tabla notas](img/tema03/rollback_table_notes.png)
 
-### 2.2 Modificar una tabla existente
+### 2.3 Modificar una tabla existente
 
 Agregamos esta lines al php `2026_12_09_153215_create_notes_table.php`
 
@@ -121,7 +131,7 @@ php artisan make:migration update_notes_table
 
 ---
 
-### 2.2 Carpeta app/Models
+### 2.4 Carpeta app/Models
 
 Esto crea `app/Models/Note.php`
 ```bash
