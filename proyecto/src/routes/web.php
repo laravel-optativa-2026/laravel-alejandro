@@ -2,9 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+use App\Http\Controllers\UserController;
+
+
 
 use App\Models\Note;
 Route::get('/crear-nota', function () {
@@ -26,7 +26,14 @@ Route::get('/eliminar-nota', function () {
     return 'No hay notas para eliminar';
 });
 
-Route::view('/', 'landing.index')->name('home');
+Route::get('/', [UserController::class, 'index'])->name('user.index');
+
+//Route::get('/', function () {
+//    return view('welcome');
+//});
+//Route::view('/', 'landing.index')->name('home');
 Route::view('/about', 'landing.about')-> name('about');
 Route::view('/services', 'landing.services')->name('services');
 Route::view('/contact', 'landing.contact')->name('contact');
+Route::get('/create', [UserController::class, 'create'])->name('user.create');
+Route::get('/filter', [UserController::class, 'filter'])->name('user.filter');
