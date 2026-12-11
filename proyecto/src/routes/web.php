@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\studentsController;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\UserController;
@@ -37,3 +38,10 @@ Route::view('/services', 'landing.services')->name('services');
 Route::view('/contact', 'landing.contact')->name('contact');
 Route::get('/create', [UserController::class, 'create'])->name('user.create');
 Route::get('/filter', [UserController::class, 'filter'])->name('user.filter');
+Route::prefix('students')->group(function () {
+ // TODO
+ Route::get('/by-id', [studentsController::class,'byId'])->name('students.by-id');
+ Route::get('/by-lastname', [studentsController::class,'byLastName'])->name('students.by-lastname');
+ Route::get('/filter-letter', [studentsController::class,'startsWith'])->name('students.filter-letter');
+ Route::get('/filter-lastnames', [studentsController::class,'inLastNames'])->name('students.filter-lastnames');
+});
