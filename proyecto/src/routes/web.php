@@ -45,3 +45,10 @@ Route::prefix('students')->group(function () {
  Route::get('/filter-letter', [studentsController::class,'startsWith'])->name('students.filter-letter');
  Route::get('/filter-lastnames', [studentsController::class,'inLastNames'])->name('students.filter-lastnames');
 });
+
+use App\Http\Controllers\RecursoController;
+
+Route::get('/recursos', [RecursoController::class, 'index'])->name('recursos.index');
+Route::get('/recursos/create/{id}', [
+        RecursoController::class, 'createForUser'
+        ])->name('recursos.createForUser');
