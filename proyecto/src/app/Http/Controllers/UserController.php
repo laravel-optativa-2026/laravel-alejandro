@@ -16,6 +16,15 @@ class UserController extends Controller
                
     }
 
+public function usersWithResources()
+{
+    $usuarios = User::with('recursos')
+                    ->has('recursos')
+                    ->get();
+
+    return view('users.withResources', compact('usuarios'));
+}
+
     public function create() {
     // creamos el usuario María utilizando el modelo
     $usuario = new User();

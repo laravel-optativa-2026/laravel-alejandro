@@ -27,17 +27,20 @@ Route::get('/eliminar-nota', function () {
     return 'No hay notas para eliminar';
 });
 
-Route::get('/', [UserController::class, 'index'])->name('user.index');
+Route::get('/users', [UserController::class, 'index'])->name('user.index');
 
 //Route::get('/', function () {
 //    return view('welcome');
 //});
-//Route::view('/', 'landing.index')->name('home');
+Route::view('/', 'landing.index')->name('home');
 Route::view('/about', 'landing.about')-> name('about');
 Route::view('/services', 'landing.services')->name('services');
 Route::view('/contact', 'landing.contact')->name('contact');
-Route::get('/create', [UserController::class, 'create'])->name('user.create');
+Route::prefix('users')->group(function () {
+    Route::get('/create', [UserController::class, 'create'])->name('user.create');
 Route::get('/filter', [UserController::class, 'filter'])->name('user.filter');
+});
+
 Route::prefix('students')->group(function () {
  // TODO
  Route::get('/by-id', [studentsController::class,'byId'])->name('students.by-id');
@@ -52,3 +55,7 @@ Route::get('/recursos', [RecursoController::class, 'index'])->name('recursos.ind
 Route::get('/recursos/create/{id}', [
         RecursoController::class, 'createForUser'
         ])->name('recursos.createForUser');
+
+Route::get('/usersWithResources', [
+        UserController::class, 'usersWithResources'
+        ])->name('users.withResources');
