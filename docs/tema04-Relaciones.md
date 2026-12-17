@@ -4,7 +4,7 @@
 |---|---|
 | **Fecha de inicio** | 15/12/2026 |
 | **Fecha de fin** | dd/mm/aaaa |
-| **Tiempo dedicado** | 2 horas |
+| **Tiempo dedicado** | 7 horas |
 | **Rama de Git** | `tema04` |
 
 ---
@@ -36,7 +36,7 @@ php artisan make:model Recurso -m
 ```
 ![Resultado migración modelo 'Recurso'](/docs/img/tema04/result-migracion-modelo.png)
 
-en la migración modelo **'create_recursos_table.php'** dentro del metodo **up()** colocamos este fragmento de codigo para crear la tabla *'recursos'*
+En la migración modelo **'create_recursos_table.php'** dentro del metodo **up()** colocamos este fragmento de codigo para crear la tabla *'recursos'*.
 ```php
 ...
 Schema::create('recursos', function (Blueprint $table) {
@@ -48,13 +48,13 @@ Schema::create('recursos', function (Blueprint $table) {
     });
 ...
 ```
-Ahora migramos los cambios
+Ahora migramos los cambios.
 ```bash
 php artisan migrate
 ```
 ![Migrando cambios](/docs/img/tema04/realizando-migracion-create-recursos-table.png)
 
-Seguido introduciremos este fragmento al modelo 'Recurso.php'
+Seguido introduciremos este fragmento al modelo 'Recurso.php'.
 ```php
 ...
 protected $fillable = ['user_id', 'titulo', 'descripcion'];
@@ -77,13 +77,13 @@ public function recursos()
     }
 ...
 ```
-Creamos el controlador 'RecursoController'
+Creamos el controlador 'RecursoController'.
 ```bash
 php artisan make:controller RecursoController
 ```
 ![Creamos controlador 'RecursoController'](/docs/img/tema04/creamos-controlador-recursos.png)
 
-dentro del controlador de recursos introduciremos los metodos **index( )** y **createForUser($id)**
+Dentro del controlador de recursos introduciremos los metodos **index( )** y **createForUser($id)**.
 
 ```php
 ...
@@ -111,7 +111,7 @@ public function createForUser($id)
 
 ### 2.2 Rutas nuevas
 
-introducimos estas nuevas rutas en web.php
+Introducimos estas nuevas rutas en web.php .
 
 ```php
 // routes/web.php
@@ -125,7 +125,7 @@ Route::get('/recursos/create/{id}', [
 ...
 ```
 
-Ahora crearemos una vista nueva para las rutas que hemos creado
+Ahora crearemos una vista nueva para las rutas que hemos creado.
 
 ```php
 // resources/views/index.blade.php
@@ -142,15 +142,15 @@ Ahora crearemos una vista nueva para las rutas que hemos creado
 @endforeach
 </ul>
 ```
-probamos la ruta para crear un recurso al usuario 1
+Probamos la ruta para crear un recurso al usuario 1.
 
 ![uri crear recurso](/docs/img/tema04/uri-crear-recursos-usuario-1.png)
 
-despues nos ha aparecido esta pagina
+Despues nos ha aparecido esta página.
 
 ![resultado crear recurso](/docs/img/tema04/resultado-crear-recurso-1.png)
 
-seguido introducimos esta nueva función en el controlador de usuarios 'UserController.php'
+Seguido introducimos esta nueva función en el controlador de usuarios 'UserController.php'.
 
 ```php
 // app/Http/Controllers/UserController
@@ -166,7 +166,7 @@ public function usersWithResources()
 ...
 ```
 
-Añadimos estas nuevas rutas para mostrar 'usersWithResources'
+Añadimos estas nuevas rutas para mostrar 'usersWithResources'.
 
 ```php
 // routes/web.php
@@ -177,7 +177,7 @@ Route::get('/usersWithResources', [
 ...
 ```
 Creamos una nueva vista en los usuarios
-para introducir 'withResources.blade.php'
+para introducir 'withResources.blade.php'.
 ```php
 // resources/views/users/withResources.blade.php
 
@@ -202,9 +202,119 @@ para introducir 'withResources.blade.php'
 @endforeach
 </ul>
 ```
-comprobamos los resultados
+Comprobamos los resultados.
 
 ![resultados /usersWithResources](/docs/img/tema04/resultado-users-with-resources.png)
+
+---
+
+### **5.3 ACTIVIDAD**
+---
+
+### 2.3 Crear modelo y migración 'Employee'
+
+Accedemos al contenedor php 'proyecto-php-1'.
+```bash
+docker exec -it proyecto-php-1 bash
+```
+
+Para crear un modelo y una migración en un mismo comando utilizaremos el comando de creación de modelos con el *-m* al final.
+```bash
+php artisan make:model employees -m
+```
+![resultado migración/modelo 'employee'](img/tema04/act-result-mig-modl.png)
+
+Ahora segun la siguiente tabla vamos a rellenarla.
+
+|    Campo     |    Tipo   |Restricciones|
+|--------------|-----------|-------------|
+|emp_id        |integer    |	Clave primaria, no autoincremental, no nulo
+|emp_firstname |string(100)|	No nulo
+|emp_lastname  |string(100)|	No nulo
+|emp_birth_date|date       |	No nulo
+|emp_hire_date |date       |	No nulo
+|salary	       |float      |	Puede ser nulo
+|created_at    |timestamp  |	Automático
+|updated_at    |timestamp  |	Automático
+
+En la migración **create_employees_table**.
+```php
+// database/migrations/2026_12_17_104242_create_employees_table.php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('employees', function (Blueprint $table) {
+            $table->integer('emp_id')->primary();
+            $table->string('emp_firstname', 100);
+            $table->string('emp_lastname', 100);
+            $table->date('emp_birth_date');
+            $table->date('emp_hire_date');
+            $table->float('salary')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('employees');
+    }
+};
+```
+En el modelo **'employee.php'**.
+```php
+// app/Models/employee.php
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class employee extends Model
+{
+    protected $table = 'employees';
+
+    protected $primaryKey = 'emp_id';
+
+    protected $fillable = ['emp_firstname',
+    'emp_lastname','emp_birth_date','emp_hire_date',
+    'salary'];
+}
+```
+### 2.4 Migrar tabla 'Employee'
+
+Migranmos los cabios de 'create_employees_table.php'.
+
+```bash
+php artisan migrate
+```
+![resultado migración](img/tema04/act-result-mig-tabla-employee.png)
+
+Ahora añadimos estos **100 empleados**: [employees.sql](https://jbeteta-ies.github.io/2025_Laravel_32/content/T05/resources/employees.sql).
+
+![empleados de la tabla](img/tema04/act-cont-tabla-employees.png)
+
+
+### 2.5 Controlador 'EmployeeController'
+
+Creamos el controlado 'EmployeeController'.
+```bash
+php artisan make:controller EmployeeController
+```
+![](img/tema04/act-result-crear-controlador-employee.png)
+
 
 ## 3. 📋 Resumen de comandos utilizados
 
@@ -215,6 +325,7 @@ comprobamos los resultados
 | `php artisan migrate` | Para ejecutar las migraciones pendientes. |
 
 ---
+
 
 ## 4. 🐞 Problemas encontrados y soluciones
 

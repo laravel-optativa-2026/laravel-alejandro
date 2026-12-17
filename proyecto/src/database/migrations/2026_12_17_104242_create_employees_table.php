@@ -11,8 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('users', function (Blueprint $table) {
-            $table->id();
+        Schema::create('employees', function (Blueprint $table) {
+            $table->integer('emp_id')->primary();
+            $table->string('emp_firstname', 100);
+            $table->string('emp_lastname', 100);
+            $table->date('emp_birth_date');
+            $table->date('emp_hire_date');
+            $table->float('salary')->nullable();
             $table->timestamps();
         });
     }
@@ -22,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('users');
+        Schema::dropIfExists('employees');
     }
 };
