@@ -29,3 +29,18 @@ nav a {
     text-decoration: none;
     font-weight: bold;
 }
+
+table {
+    border-collapse:collapse;
+    margin: 0 auto;
+}
+
+td, th {
+    border: 2px solid #ccc;
+    text-align: center;
+    padding: 1em;
+}
+
+td.emp_id{
+    font-weight: bold;
+}

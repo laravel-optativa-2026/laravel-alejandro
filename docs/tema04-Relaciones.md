@@ -313,8 +313,80 @@ Creamos el controlado 'EmployeeController'.
 ```bash
 php artisan make:controller EmployeeController
 ```
-![](img/tema04/act-result-crear-controlador-employee.png)
+![resultado crear controlador 'employee'](img/tema04/act-result-crear-controlador-employee.png)
 
+### 2.6 Vista 'Employee'
+
+Creamos la vista de Employee
+
+```php
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Empleados</title>
+</head>
+<body>
+ <h1>Listado de Empleados</h1>
+ <p>No hay empleados que cumplan el criterio</p>
+ <p>Número de registros: </p>
+ <table>
+ <thead>
+ <tr>
+ <th>ID</th>
+ <th>Apellidos</th>
+ <th>Nombre</th>
+ <th>Edad</th>
+ <th>Salario</th>
+ </tr>
+ </thead>
+ <tbody>
+    @foreach ($employees as $employee)
+ <tr>
+    
+ <td>{{ $employee->emp_id }}</td>
+ 
+
+ <td>{{ $employee->emp_lastname }}</td>
+
+<td>{{ $employee->emp_firstname }}</td>
+ 
+ <td>{{ \Carbon\Carbon::parse($employee->emp_birth_date)->age }}</td>
+ <td>{{ number_format($employee->salary, 2, ',', '.') }}€</td>
+ </tr>
+ @endforeach
+ </tbody>
+ </table>
+</body>
+</html>
+```
+
+### 2.7 Rutas 'Employee'
+
+Siguiendo la siguiente tabla
+
+|Ruta|	Método del controlador|	Descripción|
+|----|------------------------|------------|
+|/employees/by-id|	byId|	Listado ordenado por `emp_id`| ascendente.
+|/employees/by-lastname|	byLastName|	Listado ordenado por| apellidos y nombre.
+|/employees/filter-letter|	lastNameStartsWith|	Subconjunto: apellidos que empiezan por “A”.
+|/employees/filter-year|	bornIn|	Subconjunto: nacidos en el año 1990.
+
+Colocamos estas lineas de codigo en **'web.php'**
+
+```php
+// routes/web.php
+...
+Route::prefix('employees')->group(function () {
+ // TODO
+ Route::get('/by-id', [EmployeeController::class,'byId'])->name('employees.by-id');
+ Route::get('/by-lastname', [EmployeeController::class,'byLastName'])->name('employees.by-lastname');
+ Route::get('/filter-letter', [EmployeeController::class,'lastNameStartsWith'])->name('employees.filter-letter');
+ Route::get('/filter-year', [EmployeeController::class,'bornIn'])->name('employees.filter-year');
+});
+...
+```
 
 ## 3. 📋 Resumen de comandos utilizados
 

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\studentsController;
 use Illuminate\Support\Facades\Route;
 
@@ -59,3 +60,11 @@ Route::get('/recursos/create/{id}', [
 Route::get('/usersWithResources', [
         UserController::class, 'usersWithResources'
         ])->name('users.withResources');
+
+Route::prefix('employees')->group(function () {
+ // TODO
+ Route::get('/by-id', [EmployeeController::class,'byId'])->name('employees.by-id');
+ Route::get('/by-lastname', [EmployeeController::class,'byLastName'])->name('employees.by-lastname');
+ Route::get('/filter-letter', [EmployeeController::class,'lastNameStartsWith'])->name('employees.filter-letter');
+ Route::get('/filter-year', [EmployeeController::class,'bornIn'])->name('employees.filter-year');
+});
