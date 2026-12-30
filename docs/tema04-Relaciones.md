@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Fecha de inicio** | 15/12/2026 |
-| **Fecha de fin** | dd/mm/aaaa |
-| **Tiempo dedicado** | 14 horas |
+| **Fecha de fin** | 30/12/2026 |
+| **Tiempo dedicado** | 15 horas |
 | **Rama de Git** | `tema04` |
 
 ---
@@ -13,6 +13,8 @@
 
 <!-- Explica con TUS palabras qué había que conseguir en este tema (2-4 líneas).
      No copies el enunciado. -->
+
+Conseguír entendér el concepto de relaccionár una tabla en **Laravel** y utilizar los datos que hay dentro de cada una de las tablas relacionadas en conjunto y separadas.
 
 ---
 
@@ -325,12 +327,16 @@ Creamos la vista de Employee
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+
  <title>Empleados</title>
 </head>
 <body>
  <h1>Listado de Empleados</h1>
+ @if ($employees->isEmpty())
  <p>No hay empleados que cumplan el criterio</p>
- <p>Número de registros: </p>
+ @else
+ <p>Número de registros: {{ $employees->count() }}</p>
  <table>
  <thead>
  <tr>
@@ -338,14 +344,14 @@ Creamos la vista de Employee
  <th>Apellidos</th>
  <th>Nombre</th>
  <th>Edad</th>
- <th>Salario</th>
+ <th>Fecha contratación</th>
  </tr>
  </thead>
  <tbody>
     @foreach ($employees as $employee)
  <tr>
     
- <td>{{ $employee->emp_id }}</td>
+ <td class="emp_id">{{ $employee->emp_id }}</td>
  
 
  <td>{{ $employee->emp_lastname }}</td>
@@ -353,11 +359,12 @@ Creamos la vista de Employee
 <td>{{ $employee->emp_firstname }}</td>
  
  <td>{{ \Carbon\Carbon::parse($employee->emp_birth_date)->age }}</td>
- <td>{{ number_format($employee->salary, 2, ',', '.') }}€</td>
+ <td>{{ $employee->emp_hire_date }}</td>
  </tr>
  @endforeach
  </tbody>
  </table>
+ @endif
 </body>
 </html>
 ```
@@ -422,12 +429,65 @@ td.emp_id{
 ```
 
 volviendo al controladór seguimos con las funciones que le darían vida a las rutas
-`byId()` - `byLastName()` - `lastNameStartsWith()` - `bornIn`.
+`byId()` - `byLastName()` - `lastNameStartsWith()` - `bornIn()`.
 
 
 ```php
 // app/Http/Controllers/EmployeeController.php
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\employee;
+use Illuminate\Http\Request;
+
+class EmployeeController extends Controller
+{
+    public function byId(){
+        $employees = employee::orderBy('emp_id')->get();
+
+        return view('employees.index', compact('employees'));
+    }
+
+    public function byLastName(){
+        $employees = employee::orderBy('emp_lastname')->orderBy('emp_firstname')->get();
+
+        return view('employees.index', compact('employees'));
+    }
+
+    public function lastNameStartsWith(){
+        $employees = employee::where('emp_lastname','LIKE','A%')->get();
+
+        return view('employees.index', compact('employees'));
+    }
+
+    public function bornIn(){
+        $employees = employee::where('emp_birth_date','>=','1990-01-01')->where('emp_birth_date','<','1991-01-01')->get();
+
+        return view('employees.index', compact('employees'));
+    }
+
+    
+}
 ```
+Resultados:
+
+byId()
+---
+![resultado employees/by-id](img/tema04/res-act-by-id.png)
+
+byLastName()
+---
+![resultado employees/by-lastname](img/tema04/res-act-by-lastname.png)
+
+lastNameStartsWith()
+---
+![resultado employees/by-filter-letter](img/tema04/res-act-filter-letter.png)
+
+bornIn()
+---
+![resultado employees/by-filter-year](img/tema04/res-act-filter-year.png)
+
 
 ## 3. 📋 Resumen de comandos utilizados
 
@@ -440,38 +500,6 @@ volviendo al controladór seguimos con las funciones que le darían vida a las r
 ---
 
 
-## 4. 🐞 Problemas encontrados y soluciones
-
-<!-- Documenta TODOS los problemas, aunque te parezcan tontos.
-     Copia el error como texto, no como captura.
-     Si no has tenido ningún problema, documenta al menos algo que hayas tenido que investigar. -->
-
-### Problema 1: [Descripción corta]
-
-**Qué estaba haciendo:** ...
-
-**Error:**
-
-```
-Pega aquí el mensaje de error completo
-```
-
-**Causa:** por qué ocurría (lo que has entendido, no solo lo que has hecho).
-
-**Solución:**
-
-```bash
-comando o cambio que lo resolvió
-```
-
-**Fuente:** [enlace a la documentación, foro, vídeo...](https://)
-
-### Problema 2: [Descripción corta]
-
-...
-
----
-
 ## 5. ✅ Resultado final
 
 <!-- Captura(s) de la aplicación funcionando al terminar el tema. -->
@@ -481,11 +509,26 @@ comando o cambio que lo resolvió
 
 ![Resultado final del tema](img/tema04/resultado-users-with-resources.png)
 
+5.3 Actividad
+--
+
+
+![resultado employees/by-id](img/tema04/res-act-by-id.png)
+
+
+![resultado employees/by-lastname](img/tema04/res-act-by-lastname.png)
+
+
+![resultado employees/by-filter-letter](img/tema04/res-act-filter-letter.png)
+
+
+![resultado employees/by-filter-year](img/tema04/res-act-filter-year.png)
+
 ---
 
 
 ## 6. 💭 Conclusiones
 
-- **Qué he aprendido:** ...
-- **Qué me ha costado más:** ...
-- **Qué haría diferente / dudas pendientes:** ...
+- **Qué he aprendido:** He aprendido a realizar migraciones de tablas relacionadas.
+- **Qué me ha costado más:** El proceso.
+- **Qué haría diferente / dudas pendientes:** por ahora nada.

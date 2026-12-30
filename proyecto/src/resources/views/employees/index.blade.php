@@ -20,7 +20,7 @@
  <th>Apellidos</th>
  <th>Nombre</th>
  <th>Edad</th>
- <th>Salario</th>
+ <th>Fecha contratación</th>
  </tr>
  </thead>
  <tbody>
@@ -35,7 +35,7 @@
 <td>{{ $employee->emp_firstname }}</td>
  
  <td>{{ \Carbon\Carbon::parse($employee->emp_birth_date)->age }}</td>
- <td>{{ number_format($employee->salary, 2, ',', '.') }} €</td>
+ <td>{{ $employee->emp_hire_date }}</td>
  </tr>
  @endforeach
  </tbody>
