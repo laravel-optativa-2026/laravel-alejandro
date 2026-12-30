@@ -9,8 +9,10 @@
 </head>
 <body>
  <h1>Listado de Empleados</h1>
+ @if ($employees->isEmpty())
  <p>No hay empleados que cumplan el criterio</p>
- <p>Número de registros: </p>
+ @else
+ <p>Número de registros: {{ $employees->count() }}</p>
  <table>
  <thead>
  <tr>
@@ -38,5 +40,6 @@
  @endforeach
  </tbody>
  </table>
+ @endif
 </body>
 </html>

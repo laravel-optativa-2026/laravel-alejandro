@@ -4,7 +4,7 @@
 |---|---|
 | **Fecha de inicio** | 15/12/2026 |
 | **Fecha de fin** | dd/mm/aaaa |
-| **Tiempo dedicado** | 7 horas |
+| **Tiempo dedicado** | 14 horas |
 | **Rama de Git** | `tema04` |
 
 ---
@@ -369,7 +369,7 @@ Siguiendo la siguiente tabla
 |Ruta|	Método del controlador|	Descripción|
 |----|------------------------|------------|
 |/employees/by-id|	byId|	Listado ordenado por `emp_id`| ascendente.
-|/employees/by-lastname|	byLastName|	Listado ordenado por| apellidos y nombre.
+|/employees/by-lastname|	byLastName|	Listado ordenado por apellidos y nombre.
 |/employees/filter-letter|	lastNameStartsWith|	Subconjunto: apellidos que empiezan por “A”.
 |/employees/filter-year|	bornIn|	Subconjunto: nacidos en el año 1990.
 
@@ -386,6 +386,47 @@ Route::prefix('employees')->group(function () {
  Route::get('/filter-year', [EmployeeController::class,'bornIn'])->name('employees.filter-year');
 });
 ...
+```
+
+por gusto le he puesto un estilo a la tabla con css
+
+```css
+/* public/assets/css/style.css */
+body {
+    display: flex;
+    flex-direction: column;
+    ...
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+...
+table {
+    border-collapse:collapse;
+}
+
+th{
+    border-radius: 12px 12px 0px 0px;
+    background-color: #e2e2e2;
+}
+
+td, th {
+    border-bottom:2px solid #333;
+    text-align: center;
+    padding: 1em;
+}
+
+td.emp_id{
+    font-weight: bold;
+}
+
+```
+
+volviendo al controladór seguimos con las funciones que le darían vida a las rutas
+`byId()` - `byLastName()` - `lastNameStartsWith()` - `bornIn`.
+
+
+```php
+// app/Http/Controllers/EmployeeController.php
 ```
 
 ## 3. 📋 Resumen de comandos utilizados
