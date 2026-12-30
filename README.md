@@ -1,6 +1,6 @@
-# 📘 Proyecto Laravel — [Tu nombre y apellidos]
+# 📘 Proyecto Laravel — Alejandro Gálvez Ortiz
 
-> **Curso:** [Curso / Grupo] · **Módulo:** [Nombre del módulo] · **Curso académico:** 20XX-20XX
+> **Curso:**  2ºDAM · **Módulo:** Introducción a la nube · **Curso académico:** 2026-2027
 
 Este repositorio contiene la aplicación Laravel que estoy desarrollando siguiendo los temas de autoformación, junto con la documentación de cada tema: pasos seguidos, comandos empleados, capturas de pantalla, problemas encontrados y cómo los he resuelto.
 
@@ -27,9 +27,13 @@ Este repositorio contiene la aplicación Laravel que estoy desarrollando siguien
 
 | Tema | Título | Estado |
 |:----:|--------|:------:|
-| 01 | [Instalación y primer proyecto](docs/tema01-instalacion.md) | ✅ |
-| 02 | [Título del tema 2](docs/tema02-nombre.md) | ✅ |
-| 03 | [Título del tema 3](docs/tema03-nombre.md) | ✅ |
+| 01 | [Instalación y primer proyecto](docs/tema01-Instalacion.md) | ✅ |
+| 02 | [Blade](docs/tema02-Blade.md) | ✅ |
+| 03 | [Migraciones](docs/tema03-Migraciones.md) | ✅ |
+| 04 | [Relaciones](docs/tema04-Relaciones.md) | ✅ |
+| 05 | [CRUD](docs/tema05-CRUD.md) | 🚧 |
+| 06 | [Validación](docs/tema06-Validación.md) | ⏳ |
+| 07 | [APIs](docs/tema07-APIs.md) | ⏳ |
 
 > Estados: ⏳ pendiente · 🚧 en curso · ✅ terminado · 🔁 corregido tras revisión
 
