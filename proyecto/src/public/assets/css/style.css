@@ -1,4 +1,6 @@
 body {
+    display: flex;
+    flex-direction: column;
     font-family: Arial, sans-serif;
     background-color: #f4f4f4;
 }
@@ -27,5 +29,24 @@ nav ul {
 
 nav a {
     text-decoration: none;
+    font-weight: bold;
+}
+
+table {
+    border-collapse:collapse;
+}
+
+th{
+    border-radius: 12px 12px 0px 0px;
+    background-color: #e2e2e2;
+}
+
+td, th {
+    border-bottom:2px solid #333;
+    text-align: center;
+    padding: 1em;
+}
+
+td.emp_id{
     font-weight: bold;
 }
